@@ -6,14 +6,23 @@ ARCH=$(uname -m)
 
 echo "Installing package dependencies..."
 echo "---------------------------------------------------------------"
-# pacman -Syu --noconfirm PACKAGESHERE
+pacman -Syu --needed --noconfirm \
+	libxtst        \
+	nss            \
+	pipewire-audio \
+	pipewire-jack  \
+	ttf-dejavu     \
+	wayland
+
+# Comment this out if you need an AUR package
+make-aur-package wemeet-bin
 
 echo "Installing debloated packages..."
 echo "---------------------------------------------------------------"
 get-debloated-pkgs --add-common --prefer-nano
 
-# Comment this out if you need an AUR package
-#make-aur-package PACKAGENAME
+# Let dependency detection find the Qt libraries used by QtWebEngineProcess.
+ldconfig /usr/lib/wemeet
 
 # If the application needs to be manually built that has to be done down here
 
